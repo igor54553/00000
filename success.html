@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light only">
+    <meta name="theme-color" content="#2d1b0f">
+    <title>Оплата успішна - Навчальний Центр</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .success-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2d1b0f 0%, #2d1b0f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #FFF8DC;
+        }
+        
+        .success-container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(45, 27, 15, 0.8);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 127, 80, 0.3);
+            border: 1px solid rgba(255, 127, 80, 0.2);
+        }
+        
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #FF7F50 0%, #FF8C42 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: #FFF8DC;
+            box-shadow: 0 8px 30px rgba(255, 127, 80, 0.5), 0 0 20px rgba(255, 140, 66, 0.3);
+            animation: scaleIn 0.5s ease-out;
+        }
+        
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .success-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #FFF8DC;
+            background: linear-gradient(135deg, #FF7F50 0%, #FFA07A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .success-message {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            color: #F5F5DC;
+        }
+        
+        .course-link-container {
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(255, 127, 80, 0.1);
+            border-radius: 12px;
+            border: 2px solid rgba(255, 127, 80, 0.3);
+        }
+        
+        .course-link-title {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #FFA07A;
+            font-weight: 600;
+        }
+        
+        .btn-course-link {
+            display: inline-block;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #FF7F50 0%, #FF8C42 100%);
+            color: #FFF8DC;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(255, 127, 80, 0.5), 0 0 20px rgba(255, 140, 66, 0.3);
+        }
+        
+        .btn-course-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(255, 127, 80, 0.6), 0 0 30px rgba(255, 140, 66, 0.4);
+        }
+        
+        .btn-home {
+            display: inline-block;
+            padding: 14px 30px;
+            background: transparent;
+            color: #FFA07A;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            border: 2px solid rgba(255, 127, 80, 0.5);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .btn-home:hover {
+            background: rgba(255, 127, 80, 0.1);
+            border-color: #FF7F50;
+        }
+        
+        @media (max-width: 768px) {
+            .success-container {
+                padding: 40px 25px;
+            }
+            
+            .success-title {
+                font-size: 32px;
+            }
+            
+            .success-message {
+                font-size: 16px;
+            }
+            
+            .btn-course-link {
+                padding: 15px 30px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="success-page">
+        <div class="success-container">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h1 class="success-title">Оплата успішна!</h1>
+            <p class="success-message">
+                Дякуємо за оплату! Ваш доступ до курсу активовано.<br>
+                Посилання на курс також надіслано на вашу електронну пошту.
+            </p>
+            
+            <div class="course-link-container">
+                <p class="course-link-title">Перейти до курсу:</p>
+                <a href="#" id="courseLink" class="btn-course-link" target="_blank">
+                    <i class="fas fa-graduation-cap"></i> Почати навчання
+                </a>
+            </div>
+            
+            <a href="index.html" class="btn-home">
+                <i class="fas fa-home"></i> Повернутися на головну
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        // ===== КОНФІГУРАЦІЯ =====
+        // URL Google Apps Script для відправки email
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyXjvHFQsuhcsiPGqjszMhp0lzOKz3qYx-pK_r7aUY_yCJV__MVk9dQ3NYTGAQJbndkXQ/exec';
+        
+        // Посилання на курси
+        const COURSE_LINKS = {
+            basic: 'https://www.instagram.com/', // Посилання для базового курсу
+            premium: 'https://your-course-platform.com/premium-course' // Посилання для преміум курсу
+        };
+        
+        // ===== ОТРИМАННЯ ДАНИХ ПРО ОПЛАТУ =====
+        // Спочатку перевіряємо URL параметри (WayForPay може передати дані через GET)
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderStatus = urlParams.get('orderStatus');
+        const orderReference = urlParams.get('orderReference');
+        const courseTypeFromUrl = urlParams.get('courseType');
+        const buyerEmailFromUrl = urlParams.get('buyerEmail');
+        
+        // Логуємо дані з URL для діагностики
+        console.log('📋 Дані з WayForPay URL:', { 
+            orderStatus, 
+            orderReference, 
+            courseTypeFromUrl, 
+            buyerEmailFromUrl 
+        });
+        
+        // Отримуємо дані про оплату з різних джерел (пріоритет: URL > sessionStorage > localStorage)
+        let paymentData = {};
+        let courseType = '';
+        let buyerEmail = '';
+        
+        // Спробуємо отримати з URL параметрів (найвищий пріоритет)
+        if (courseTypeFromUrl) {
+            courseType = courseTypeFromUrl;
+        }
+        if (buyerEmailFromUrl) {
+            buyerEmail = decodeURIComponent(buyerEmailFromUrl);
+        }
+        
+        // Якщо немає в URL, спробуємо sessionStorage
+        if (!courseType || !buyerEmail) {
+            try {
+                const sessionData = JSON.parse(sessionStorage.getItem('paymentData') || '{}');
+                if (sessionData.courseType && !courseType) courseType = sessionData.courseType;
+                if (sessionData.email && !buyerEmail) buyerEmail = sessionData.email;
+                if (Object.keys(sessionData).length > 0) paymentData = sessionData;
+            } catch (e) {
+                console.warn('⚠️ Помилка читання sessionStorage:', e);
+            }
+        }
+        
+        // Якщо все ще немає, спробуємо localStorage
+        if (!courseType || !buyerEmail) {
+            try {
+                const localData = JSON.parse(localStorage.getItem('paymentData') || '{}');
+                if (localData.courseType && !courseType) courseType = localData.courseType;
+                if (localData.email && !buyerEmail) buyerEmail = localData.email;
+                if (Object.keys(localData).length > 0 && Object.keys(paymentData).length === 0) {
+                    paymentData = localData;
+                }
+            } catch (e) {
+                console.warn('⚠️ Помилка читання localStorage:', e);
+            }
+        }
+        
+        // Якщо все ще немає email, спробуємо окремо збережений buyer_email
+        if (!buyerEmail) {
+            buyerEmail = sessionStorage.getItem('buyer_email') || localStorage.getItem('buyer_email') || '';
+        }
+        
+        // Логуємо отримані дані для діагностики
+        console.log('📋 Дані про оплату:', {
+            orderStatus,
+            orderReference,
+            paymentData,
+            courseType,
+            buyerEmail
+        });
+        
+        // Перевірка наявності даних
+        if (!courseType || !buyerEmail) {
+            console.warn('⚠️ Відсутні дані про оплату в localStorage/sessionStorage/URL');
+        }
+        
+        // Визначаємо посилання на курс
+        let GUIDE_URL = '#';
+        if (courseType && COURSE_LINKS[courseType]) {
+            GUIDE_URL = COURSE_LINKS[courseType];
+        } else if (paymentData.courseLink) {
+            GUIDE_URL = paymentData.courseLink;
+        }
+        
+        // Встановлюємо посилання на кнопку
+        const courseLinkElement = document.getElementById('courseLink');
+        if (courseLinkElement && GUIDE_URL !== '#') {
+            courseLinkElement.href = GUIDE_URL;
+            // Автовідкриття в новій вкладці
+            window.open(GUIDE_URL, "_blank", "noopener");
+        } else if (courseLinkElement && GUIDE_URL === '#') {
+            const container = document.querySelector('.course-link-container');
+            if (container) {
+                container.style.display = 'none';
+            }
+        }
+        
+        // ===== ВІДПРАВКА EMAIL ЧЕРЕЗ GOOGLE APPS SCRIPT =====
+        async function sendEmailAfterPayment() {
+            // Перевіряємо наявність email та типу курсу
+            if (!buyerEmail || !courseType) {
+                console.warn('⚠️ Немає email або типу курсу для відправки листа');
+                return;
+            }
+            
+            // Перевіряємо, чи вже відправляли лист (щоб уникнути дублювання)
+            const emailSentKey = 'email_sent_' + (orderReference || courseType + '_' + buyerEmail);
+            if (localStorage.getItem(emailSentKey)) {
+                console.log('📧 Лист вже було відправлено для цього замовлення');
+                return;
+            }
+            
+            try {
+                // Формуємо дані для відправки
+                const emailData = {
+                    email: buyerEmail,
+                    courseType: courseType,
+                    courseName: paymentData.courseName || (courseType === 'basic' ? 'Базовий курс' : 'Преміум курс'),
+                    courseLink: GUIDE_URL !== '#' ? GUIDE_URL : COURSE_LINKS[courseType] || ''
+                };
+                
+                console.log('📧 Відправка email через Google Apps Script...', emailData);
+                
+                // Відправляємо запит до Google Apps Script
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // no-cors для обходу CORS обмежень
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(emailData)
+                });
+                
+                // Позначаємо, що лист відправлено (навіть якщо не можемо прочитати відповідь через no-cors)
+                localStorage.setItem(emailSentKey, 'true');
+                console.log('✅ Запит на відправку email відправлено');
+                
+            } catch (error) {
+                console.error('❌ Помилка відправки email:', error);
+                // Не показуємо помилку користувачу, щоб не псувати досвід
+            }
+        }
+        
+        // Синхронізація даних з основною вкладкою (якщо success.html відкрито з WayForPay вкладки)
+        if (window.opener && !courseType && !buyerEmail) {
+            try {
+                // Спробуємо отримати дані з основної вкладки
+                const openerData = window.opener.localStorage.getItem('paymentData');
+                const openerEmail = window.opener.localStorage.getItem('buyer_email');
+                
+                if (openerData) {
+                    paymentData = JSON.parse(openerData);
+                    courseType = paymentData.courseType || '';
+                    buyerEmail = paymentData.email || openerEmail || '';
+                    
+                    // Зберігаємо в поточній вкладці
+                    localStorage.setItem('paymentData', openerData);
+                    sessionStorage.setItem('paymentData', openerData);
+                    if (openerEmail) {
+                        localStorage.setItem('buyer_email', openerEmail);
+                        sessionStorage.setItem('buyer_email', openerEmail);
+                    }
+                    
+                    console.log('✅ Дані синхронізовано з основної вкладки');
+                }
+            } catch (e) {
+                console.warn('⚠️ Не вдалося синхронізувати дані з основної вкладки:', e);
+            }
+        }
+        
+        // Відправляємо email одразу після завантаження сторінки
+        if (buyerEmail && courseType) {
+            sendEmailAfterPayment();
+        } else {
+            console.warn('⚠️ Немає даних для відправки email:', { buyerEmail, courseType });
+        }
+        
+        // Очищаємо localStorage та sessionStorage через 10 секунд (після відправки email)
+        setTimeout(() => {
+            localStorage.removeItem('paymentData');
+            localStorage.removeItem('buyer_email');
+            sessionStorage.removeItem('paymentData');
+            sessionStorage.removeItem('buyer_email');
+            console.log('🗑️ Дані про оплату видалено з localStorage та sessionStorage');
+        }, 10000);
+    </script>
+</body>
+</html>
+
+
